@@ -1,158 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Herald — tradutor de chat para WoW Forever</title>
-<meta name="description" content="Herald traduz o chat do World of Warcraft Forever enquanto você joga. Baixe o instalador para Windows.">
-<meta property="og:title" content="Herald — tradutor de chat para WoW Forever">
-<meta property="og:description" content="Converse em qualquer idioma no WoW: o Herald traduz o que chega e o que você escreve.">
-<style>
-  :root {
-    --bg: #14110d; --panel: #211b14; --edge: #5a4628; --gold: #e8c46a; --gold-dim: #b8954a;
-    --text: #efe4cc; --muted: #a8987a; --red: #8e1f1a; --red-hi: #b02a22; --ok: #7fb069;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; color: var(--text); background: var(--bg);
-    background-image: radial-gradient(ellipse at top, #2c2216 0%, var(--bg) 60%);
-    font: 17px/1.6 "Segoe UI", system-ui, sans-serif; min-height: 100vh;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { text-align: center; }
-  .crest {
-    width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%;
-    display: grid; place-items: center; font: 700 40px/1 Georgia, serif; color: var(--gold);
-    background: radial-gradient(circle at 35% 30%, #4a3920, #1d160e);
-    border: 3px solid var(--gold-dim); box-shadow: 0 0 0 4px #000, 0 6px 24px #000a;
-  }
-  h1 { font: 700 52px/1.1 Georgia, "Times New Roman", serif; color: var(--gold); margin: 0;
-       letter-spacing: 1px; text-shadow: 0 2px 0 #000; }
-  .tagline { color: var(--muted); font-size: 19px; margin: 8px 0 0; }
-  .card {
-    background: var(--panel); border: 2px solid var(--edge); border-radius: 10px;
-    box-shadow: inset 0 0 0 1px #000, 0 8px 28px #0008; padding: 28px; margin-top: 28px;
-  }
-  .download { text-align: center; }
-  .btn {
-    display: inline-block; text-decoration: none; color: var(--gold); font-weight: 700; font-size: 22px;
-    padding: 16px 40px; border-radius: 8px; border: 2px solid var(--gold-dim);
-    background: linear-gradient(#b02a22, #7a1915); box-shadow: inset 0 1px 0 #ffffff30, 0 4px 0 #000;
-    transition: transform .08s, filter .15s;
-  }
-  .btn:hover { filter: brightness(1.15); }
-  .btn:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #ffffff30, 0 2px 0 #000; }
-  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .meta { color: var(--muted); font-size: 15px; margin-top: 12px; }
-  .meta a { color: var(--gold-dim); }
-  h2 { font: 700 24px/1.2 Georgia, serif; color: var(--gold); margin: 0 0 14px; }
-  ol.steps { margin: 0; padding-left: 22px; }
-  ol.steps li { margin-bottom: 12px; }
-  ol.steps li::marker { color: var(--gold); font-weight: 700; }
-  .note {
-    border-left: 4px solid var(--gold-dim); background: #00000040; padding: 10px 14px; margin-top: 8px;
-    border-radius: 0 6px 6px 0; font-size: 15px;
-  }
-  kbd { background: #000; border: 1px solid var(--edge); border-radius: 4px; padding: 1px 6px; font-size: 14px; color: var(--gold); }
-  ul.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  ul.features li { padding-left: 28px; position: relative; }
-  ul.features li::before { content: "✦"; position: absolute; left: 4px; color: var(--gold); }
-  ul.features b { color: var(--gold); font-weight: 600; }
-  details summary { cursor: pointer; color: var(--gold-dim); }
-  code { font-size: 13px; word-break: break-all; color: var(--muted); }
-  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 36px; }
-  footer a { color: var(--gold-dim); }
-  @media (max-width: 520px) { h1 { font-size: 40px; } .btn { padding: 14px 24px; font-size: 19px; } .card { padding: 20px; } }
-</style>
+<title>Herald — Tradutor para WoW Forever</title>
+<meta name="description" content="Traduza o chat, as respostas e as missões do WoW Forever. Baixe o Herald para Windows com o addon incluído.">
+<meta property="og:image" content="https://leandrossampaio.github.io/herald-releases/herald.png">
+<link rel="stylesheet" href="herald.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="crest" viewBox="0 0 44 48"><path d="M22 2 41 9 38 31 22 46 6 31 3 9Z M10 12 22 7 34 12 M13 15h6m6 0h6M16 15v15m12-15v15M16 22h12M22 30v7"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path d="M16 9Q10 5 2 6v19q8-1 14 3 6-4 14-3V6q-8-1-14 3v19M6 12l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></symbol>
+</defs></svg>
+<header><nav class="wrap" aria-label="Principal">
+<a class="logo" href="./"><svg aria-hidden="true"><use href="#crest"/></svg>Herald</a>
+<a href="#recursos">Recursos</a><a href="#instalar">Instalação</a><a href="wiki.html">Wiki ↗</a>
+</nav></header>
 <main>
-  <header>
-    <div class="crest" aria-hidden="true">H</div>
-    <h1>Herald</h1>
-    <p class="tagline">Converse em qualquer idioma no WoW Forever.<br>O Herald traduz o que chega e o que você escreve.</p>
-  </header>
-
-  <section class="card download" aria-labelledby="dl">
-    <h2 id="dl" style="margin-bottom:18px">Baixar para Windows</h2>
-    <a id="btn" class="btn" href="https://github.com/Leandrossampaio/herald-releases/releases/latest">⬇ Baixar o Herald</a>
-    <p class="meta" id="meta">Windows 10 ou 11 (64 bits) · instalador com o app e o addon</p>
-  </section>
-
-  <section class="card" aria-labelledby="how">
-    <h2 id="how">Como instalar</h2>
-    <ol class="steps">
-      <li><b>Baixe</b> e abra o <i>Herald-setup</i>.
-        <div class="note">O Windows pode mostrar <b>“O Windows protegeu o computador”</b>, porque o instalador não tem
-        assinatura paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</div></li>
-      <li><b>Deixe marcada</b> a opção <i>Instalar também o addon no jogo</i>. O instalador encontra a pasta do
-        WoW sozinho. Se não achar, clique em <b>Procurar</b> e escolha a pasta <code>_forever_</code> dentro de World of Warcraft.</li>
-      <li><b>Abra o jogo.</b> Se ele já estava aberto, digite <kbd>/reload</kbd> no chat. O comando do addon é <kbd>/herald</kbd>.</li>
-    </ol>
-  </section>
-
-  <section class="card" aria-labelledby="what">
-    <h2 id="what">O que ele faz</h2>
-    <ul class="features">
-      <li><b>Traduz o chat</b> de grupo, raide e sussurro para o seu idioma enquanto você joga.</li>
-      <li><b>Traduz o que você escreve</b> para o idioma do jogo antes de enviar.</li>
-      <li><b>Responde no idioma de quem sussurrou.</b> Se alguém te sussurra em espanhol, a sua resposta vai em espanhol.</li>
-      <li><b>Missões</b> traduzidas e uma janela própria com o histórico da conversa.</li>
-      <li><b>Atualiza sozinho:</b> quando sai versão nova, o app pergunta se você quer instalar.</li>
-    </ul>
-  </section>
-
-  <section class="card" aria-labelledby="sec">
-    <h2 id="sec">Segurança</h2>
-    <p style="margin-top:0">O app não lê a memória do jogo e não envia nada além do texto a traduzir para o serviço de
-      tradução escolhido. As suas configurações ficam no seu computador.</p>
-    <details>
-      <summary>Conferir o arquivo (SHA256)</summary>
-      <p id="sums"><a href="https://github.com/Leandrossampaio/herald-releases/releases/latest">Ver na página da versão</a></p>
-    </details>
-  </section>
-
-  <section class="card" style="text-align:center">
-    <h2>Dúvidas?</h2>
-    <p style="margin:0 0 14px">Comandos, serviços de tradução, voz, mensagens prontas e solução de problemas.</p>
-    <a class="btn" style="font-size:18px;padding:12px 30px" href="wiki.html">📖 Abrir a Wiki</a>
-  </section>
-
-  <footer>
-    Herald é uma versão em português do <a href="https://github.com/aktalaybilisim/TranslateForever">TranslateForever</a>
-    (PlusWorks Studio, licença MIT).<br>
-    Não é afiliado à Blizzard Entertainment. World of Warcraft é marca da Blizzard Entertainment.<br>
-    <a href="wiki.html">Wiki</a> · <a href="https://github.com/Leandrossampaio/herald-releases/releases">Todas as versões</a>
-  </footer>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Tradutor para WoW Forever</div>
+<h1>Herald</h1>
+<p>Leia o chat em português e responda no idioma do seu grupo, sem sair do jogo.</p>
+<div class="actions">
+<a class="button" id="btn" href="https://github.com/Leandrossampaio/herald-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Baixar para Windows</a>
+<a class="guide" href="wiki.html"><svg aria-hidden="true"><use href="#book"/></svg>Abrir wiki</a>
+</div>
+<div class="meta"><span id="meta">App e addon</span> · Windows 10 ou 11 (64 bits)</div>
+</div></section>
+<section id="recursos" class="wrap grid" aria-label="Recursos">
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h21v15H13l-7 6v-6H3ZM10 11h7m-7 4h4m14-5h2v15h-3v5l-7-5h-5"/></svg>
+<h2>Chat traduzido</h2><p>Acompanhe grupos, raides e sussurros no seu idioma enquanto joga.</p></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h23l-6-6m6 6-6 6M28 22H5l6-6m-6 6 6 6"/></svg>
+<h2>Respostas no idioma certo</h2><p>Escreva em português. Nos sussurros, o Herald pode responder no idioma de quem escreveu.</p></article>
+<article><svg aria-hidden="true"><use href="#book"/></svg>
+<h2>Missões em português</h2><p>Entenda a história e os objetivos das missões sem precisar trocar de janela.</p></article>
+</section>
+<section id="instalar"><div class="wrap">
+<div class="eyebrow">Primeiros passos</div><h2>Como instalar o Herald</h2>
+<ol class="grid">
+<li><h3>Abra o instalador</h3>Baixe e abra o <b>Herald-setup</b>. O arquivo não tem assinatura digital. Confira a origem e o SHA256 antes de executar.</li>
+<li><h3>Inclua o addon</h3>Deixe marcada a opção de instalar o addon. Se precisar indicar a pasta do WoW, escolha <code>_forever_</code>.</li>
+<li><h3>Entre no jogo</h3>Com o Herald aberto, use <kbd>/herald</kbd> no chat. Se o jogo já estava aberto, digite <kbd>/reload</kbd> primeiro.</li>
+</ol>
+<details><summary>Como atualizar uma versão anterior?</summary><p>No Herald, clique com o botão direito e escolha <b>Verificar atualizações agora</b>. Se a opção não aparecer, escolha <b>Sair</b> e abra o Herald de novo. Se você usa o TranslateForever, baixe o instalador acima.</p></details>
+<details><summary>Como conferir o instalador?</summary><p>Compare o resultado de <code>Get-FileHash .\Herald-setup-*.exe</code> no PowerShell, na pasta do download, com o SHA256 do instalador no <a id="sums" href="https://github.com/Leandrossampaio/herald-releases/releases/latest">arquivo de verificação da versão</a>.</p></details>
+<details><summary>Como o Herald usa meus dados?</summary><p>O Herald envia o texto para o serviço de tradução escolhido. Suas configurações ficam no computador. O app não lê a memória do jogo.</p></details>
+<p>Precisa de ajuda com voz, comandos ou tradução? <a href="wiki.html">Consulte a wiki ↗</a></p>
+</div></section>
 </main>
+<footer class="wrap"><a href="https://github.com/Leandrossampaio/herald-releases/releases">Todas as versões ↗</a>
+<p>Herald é uma versão em português do <a href="https://github.com/aktalaybilisim/TranslateForever">TranslateForever</a> (PlusWorks Studio, licença MIT).<br>Projeto independente, sem afiliação com a Blizzard Entertainment. World of Warcraft é marca da Blizzard Entertainment.</p></footer>
 <script>
-// Aponta o botão direto para o instalador da última versão (o nome do arquivo muda a cada versão).
 (async () => {
   try {
     const r = await fetch("https://api.github.com/repos/Leandrossampaio/herald-releases/releases/latest");
     if (!r.ok) return;
     const rel = await r.json();
-    const setup = (rel.assets || []).find(a => /^Herald-setup-[\d.]+\.exe$/.test(a.name));
-    const sums = (rel.assets || []).find(a => a.name === "SHA256SUMS.txt");
-    const version = (rel.tag_name || "").replace(/^v/i, "");
+    const setup = rel.assets.find(a => /^Herald-setup-[\d.]+\.exe$/.test(a.name));
+    const sums = rel.assets.find(a => a.name === "SHA256SUMS.txt");
     if (setup) {
-      const btn = document.getElementById("btn");
-      btn.href = setup.browser_download_url;
-      btn.textContent = "⬇ Baixar o Herald " + version;
-      const mb = Math.round(setup.size / 1048576);
-      const date = new Date(rel.published_at).toLocaleDateString("pt-BR");
-      document.getElementById("meta").textContent =
-        "Versão " + version + " · " + mb + " MB · " + date + " · Windows 10 ou 11 (64 bits)";
+      document.getElementById("btn").href = setup.browser_download_url;
+      document.getElementById("meta").textContent = rel.tag_name + " · " + Math.round(setup.size / 1048576) + " MB";
     }
-    if (sums) {
-      const t = await fetch(sums.browser_download_url).catch(() => null);
-      if (t && t.ok) {
-        const line = (await t.text()).split("\n").find(l => /Herald-setup/.test(l));
-        if (line) document.getElementById("sums").innerHTML = "<code>" + line.replace(/[<>&]/g, "") + "</code>";
-      }
-    }
-  } catch (e) { /* sem internet ou API fora: o botão continua levando à página da versão */ }
+    if (sums) document.getElementById("sums").href = sums.browser_download_url;
+  } catch { /* Os links originais levam à publicação no GitHub. */ }
 })();
 </script>
-</body>
-</html>
+</body></html>
