@@ -1,85 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wiki do Herald — guia completo</title>
-<meta name="description" content="Guia do Herald: instalação, tradução do chat, comandos, serviços de tradução, voz e solução de problemas.">
-<style>
-  :root {
-    --bg: #14110d; --panel: #211b14; --edge: #5a4628; --gold: #e8c46a; --gold-dim: #b8954a;
-    --text: #efe4cc; --muted: #a8987a;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-  body {
-    margin: 0; color: var(--text); background: var(--bg);
-    background-image: radial-gradient(ellipse at top, #2c2216 0%, var(--bg) 55%);
-    font: 16.5px/1.65 "Segoe UI", system-ui, sans-serif;
-  }
-  a { color: var(--gold); }
-  .top { display: flex; align-items: center; gap: 14px; max-width: 1100px; margin: 0 auto; padding: 22px 20px 8px; }
-  .crest {
-    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none;
-    font: 700 23px/1 Georgia, serif; color: var(--gold);
-    background: radial-gradient(circle at 35% 30%, #4a3920, #1d160e); border: 2px solid var(--gold-dim);
-  }
-  .top h1 { font: 700 30px/1 Georgia, serif; color: var(--gold); margin: 0; }
-  .top .spacer { flex: 1; }
-  .top a.dl {
-    text-decoration: none; font-weight: 700; color: var(--gold); padding: 8px 18px; border-radius: 7px;
-    border: 2px solid var(--gold-dim); background: linear-gradient(#b02a22, #7a1915);
-  }
-  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 28px; max-width: 1100px; margin: 0 auto; padding: 12px 20px 60px; }
-  nav.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto;
-            background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 14px 6px 14px 14px; }
-  nav.toc b { display: block; color: var(--gold); font-family: Georgia, serif; margin-bottom: 6px; }
-  nav.toc ol { margin: 0; padding-left: 20px; font-size: 15px; }
-  nav.toc li { margin: 3px 0; }
-  nav.toc a { color: var(--text); text-decoration: none; }
-  nav.toc a:hover { color: var(--gold); }
-  article section {
-    background: var(--panel); border: 2px solid var(--edge); border-radius: 10px;
-    box-shadow: inset 0 0 0 1px #000, 0 6px 22px #0007; padding: 22px 26px; margin-bottom: 22px;
-  }
-  h2 { font: 700 25px/1.2 Georgia, serif; color: var(--gold); margin: 0 0 12px; }
-  h3 { font: 700 18px/1.3 Georgia, serif; color: var(--gold-dim); margin: 18px 0 6px; }
-  p { margin: 0 0 10px; }
-  ul, ol { margin: 0 0 10px; padding-left: 22px; }
-  li { margin-bottom: 5px; }
-  kbd, code {
-    background: #000; border: 1px solid var(--edge); border-radius: 4px; padding: 0 6px;
-    font: 14px Consolas, monospace; color: var(--gold); white-space: nowrap;
-  }
-  code.path { white-space: normal; word-break: break-all; color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 10px; }
-  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #3a2e1c; vertical-align: top; }
-  th { color: var(--gold); font-family: Georgia, serif; font-weight: 700; }
-  .tip { border-left: 4px solid var(--gold-dim); background: #00000040; padding: 9px 14px; border-radius: 0 6px 6px 0; margin: 8px 0 12px; font-size: 15px; }
-  details { border-bottom: 1px solid #3a2e1c; padding: 8px 0; }
-  details summary { cursor: pointer; font-weight: 600; color: var(--text); }
-  details summary:hover { color: var(--gold); }
-  details[open] summary { color: var(--gold); margin-bottom: 6px; }
-  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 20px 40px; }
-  footer a { color: var(--gold-dim); }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-    nav.toc { position: static; max-height: none; }
-    article section { padding: 18px; }
-  }
-</style>
+<title>Wiki do Herald — Guia para WoW Forever</title>
+<meta name="description" content="Aprenda a instalar o Herald, traduzir o chat e as missões, configurar a voz e usar os comandos do addon no WoW Forever.">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
 </head>
-<body>
-<div class="top">
-  <div class="crest" aria-hidden="true">H</div>
-  <h1>Wiki do Herald</h1>
-  <span class="spacer"></span>
-  <a class="dl" href="./">⬇ Baixar</a>
+<body id="topo">
+<a class="skip" href="#inicio">Ir para o guia</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="crest" viewBox="0 0 44 48"><path d="M22 2 41 9 38 31 22 46 6 31 3 9Z M10 12 22 7 34 12 M13 15h6m6 0h6M16 15v15m12-15v15M16 22h12M22 30v7"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path d="M16 9Q10 5 2 6v19q8-1 14 3 6-4 14-3V6q-8-1-14 3v19M6 12l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></symbol>
+</defs></svg>
+<header><nav class="wrap" aria-label="Principal">
+<a class="logo" href="./"><svg aria-hidden="true"><use href="#crest"/></svg>Herald</a>
+<a href="./">Início</a><a aria-current="page" href="wiki.html">Wiki</a>
+<a class="download" href="./#btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Baixar<span> Herald</span></a>
+</nav></header>
+<main>
+<div class="banner"><div class="wrap">
+<div class="eyebrow">Guia do jogador</div>
+<h1>Wiki do Herald</h1>
+<nav class="shortcuts" aria-label="Acesso rápido">
+<a href="#comandos">Comandos</a><a href="#atualizar">Atualizações</a><a href="#problemas">Problemas comuns</a>
+</nav>
+</div></div>
+<div class="wrap layout">
+<aside>
+<div class="tools">
+<label class="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Buscar na wiki" placeholder="Buscar na wiki…" autocomplete="off"></label>
+<button id="toggle" aria-controls="indice" aria-expanded="true" hidden>Índice</button>
 </div>
-
-<div class="layout">
-  <nav class="toc" aria-label="Índice">
-    <b>Índice</b>
+<nav id="indice" aria-label="Índice">
+<div class="caption"><svg aria-hidden="true"><use href="#book"/></svg>Índice do guia</div>
     <ol>
       <li><a href="#inicio">Primeiros passos</a></li>
       <li><a href="#funciona">Como funciona</a></li>
@@ -98,15 +54,14 @@
       <li><a href="#problemas">Problemas comuns</a></li>
       <li><a href="#arquivos">Arquivos e desinstalação</a></li>
     </ol>
-  </nav>
-
-  <article>
+</nav>
+</aside>
+<article>
+<div class="results" hidden><span role="status"></span><button>Limpar busca</button></div>
     <section id="inicio">
-      <h2>1. Primeiros passos</h2>
+      <h2><span>01</span>Primeiros passos</h2>
       <ol>
-        <li>Baixe o instalador na <a href="./">página de download</a> e abra.
-          Se o Windows mostrar <b>“O Windows protegeu o computador”</b>, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.
-          O aviso aparece porque o instalador não tem assinatura paga.</li>
+        <li>Baixe o <b>Herald-setup</b> na <a href="./">página de download</a>. O instalador não tem assinatura digital. Confira a origem e o SHA256 antes de abrir o arquivo.</li>
         <li>Deixe marcada a opção <b>Instalar também o addon no jogo</b>. O instalador encontra a pasta do WoW Forever sozinho.
           Se não encontrar, clique em <b>Procurar</b> e escolha a pasta <code>_forever_</code> dentro de World of Warcraft.</li>
         <li>No fim, o app <b>Herald</b> abre. Ele precisa ficar aberto enquanto você joga, e pode ficar minimizado.</li>
@@ -117,7 +72,7 @@
     </section>
 
     <section id="funciona">
-      <h2>2. Como funciona</h2>
+      <h2><span>02</span>Como funciona</h2>
       <p>O Herald tem duas partes que trabalham juntas:</p>
       <ul>
         <li><b>Addon</b>: roda dentro do WoW, percebe as mensagens e mostra as traduções no chat.</li>
@@ -129,7 +84,7 @@
     </section>
 
     <section id="ler">
-      <h2>3. Ler o chat traduzido</h2>
+      <h2><span>03</span>Ler o chat traduzido</h2>
       <ul>
         <li><b>Sussurro, grupo e raide</b> são traduzidos sozinhos para o seu idioma. A tradução aparece logo abaixo da mensagem original.</li>
         <li><b>Outros canais</b> (Dizer, Geral, Guilda...): clique na marca ao lado da mensagem para traduzir só ela.</li>
@@ -140,7 +95,7 @@
     </section>
 
     <section id="escrever">
-      <h2>4. Escrever em outro idioma</h2>
+      <h2><span>04</span>Escrever em outro idioma</h2>
       <p>Escreva em português no chat e aperte <kbd>Enter</kbd>. O Herald traduz para o idioma do jogo e envia.</p>
       <table>
         <tr><th>Quero…</th><th>Faça</th></tr>
@@ -153,7 +108,7 @@
     </section>
 
     <section id="sussurro">
-      <h2>5. Sussurro no idioma da pessoa</h2>
+      <h2><span>05</span>Sussurro no idioma da pessoa</h2>
       <p>Se alguém te sussurra em outro idioma, como espanhol, a sua resposta por sussurro (<kbd>R</kbd> ou <code>/w Nome</code>) <b>sai nesse idioma</b>, sem nenhuma pergunta.</p>
       <ul>
         <li>O Herald grava o idioma da pessoa depois de uma frase com 3 palavras ou mais, ou de 2 mensagens curtas no mesmo idioma.</li>
@@ -165,7 +120,7 @@
     </section>
 
     <section id="servicos">
-      <h2>6. Serviços de tradução</h2>
+      <h2><span>06</span>Serviços de tradução</h2>
       <p>Escolha o serviço no app: botão direito na janela, <b>Configurações</b>. No jogo, use <kbd>/herald servico</kbd>.</p>
       <table>
         <tr><th>Serviço</th><th>Precisa de</th><th>Observação</th></tr>
@@ -180,18 +135,18 @@
     </section>
 
     <section id="janela">
-      <h2>7. A janela do app</h2>
+      <h2><span>07</span>A janela do app</h2>
       <ul>
         <li><b>Conversa</b>: as mensagens traduzidas e uma caixa para escrever direto pela janela. O botão de canal escolhe para onde vai a mensagem: Dizer, Grupo, Sussurro para alguém…</li>
         <li><b>Informações</b>: avisos, serviço em uso e quando o Google traduziu no lugar da IA.</li>
         <li><b>Log</b>: o registro técnico, útil para resolver problemas.</li>
       </ul>
-      <p>Selecione um texto com o mouse e ele é copiado na hora. O botão direito tem <b>Copiar</b> e <b>Copiar a aba inteira</b>, e também as opções do app: Configurações, Iniciar com o Windows, Atalhos e Fechar totalmente.</p>
+      <p>Selecione um texto com o mouse e ele é copiado na hora. O botão direito tem <b>Copiar</b> e <b>Copiar a aba inteira</b>, e também as opções do app: Configurações, Iniciar com o Windows, Atalhos, Verificar atualizações agora, Sobre o Herald e Sair.</p>
       <p>O ✕ só esconde a janela; o app continua no ícone perto do relógio. Para trazer de volta, clique nesse ícone, no botão do Herald no minimapa ou digite <kbd>/herald app</kbd>.</p>
     </section>
 
     <section id="roda">
-      <h2>8. Mensagens prontas (roda)</h2>
+      <h2><span>08</span>Mensagens prontas (roda)</h2>
       <p>Uma roda com frases que você usa sempre (<i>“obrigado pelo grupo”</i>, <i>“preciso sair, até mais”</i>...), já traduzidas para o idioma do jogo.</p>
       <ul>
         <li><kbd>/herald roda</kbd> abre a roda. Também dá para definir uma tecla em <b>Opções do jogo › Atalhos de teclado</b>, na seção do addon.</li>
@@ -201,12 +156,12 @@
     </section>
 
     <section id="missoes">
-      <h2>9. Missões</h2>
+      <h2><span>09</span>Missões</h2>
       <p>Com a janela de uma missão aberta, clique em <b>Traduzir missão</b> ou digite <kbd>/herald missao</kbd>. O texto é trocado pela tradução, e o mesmo comando volta ao original. Os números dos objetivos (“traga 10…”) vêm do próprio jogo, por isso ficam sempre certos.</p>
     </section>
 
     <section id="offline">
-      <h2>10. Dicionário offline</h2>
+      <h2><span>10</span>Dicionário offline</h2>
       <p>Com o app fechado, o addon traduz sozinho as frases comuns do jogo, entre português e inglês. Se uma mensagem que você escreveu não puder ser traduzida inteira, ela <b>não vai em português</b>: volta para a caixa do chat, para você decidir o que fazer.</p>
       <ul>
         <li><kbd>/herald dicionario</kbd> abre o dicionário para consultar. Exemplo: <code>/herald dicionario obrigado</code>.</li>
@@ -215,22 +170,23 @@
     </section>
 
     <section id="voz">
-      <h2>11. Voz</h2>
+      <h2><span>11</span>Voz</h2>
       <p>Clique no <b>microfone</b> da janela do app e fale em português. O Herald transcreve a fala, traduz e envia no canal escolhido.</p>
       <ul>
         <li>Há dois modos: clicar para falar, ou <b>segurar para falar (PTT)</b>.</li>
         <li>O reconhecimento roda no seu computador. O modelo <b>Base</b> (148 MB) é rápido e serve para a maioria dos PCs. O <b>Small</b> (488 MB) acerta mais, mas é mais pesado.</li>
-        <li>Os modelos podem ser baixados no instalador ou depois, pelo próprio app.</li>
+        <li>Baixe os modelos de voz pelo próprio app.</li>
       </ul>
     </section>
 
     <section id="fora">
-      <h2>12. Traduzir fora do jogo</h2>
+      <h2><span>12</span>Traduzir fora do jogo</h2>
       <p>Em qualquer programa (Discord, navegador, site de guia...), selecione um texto e aperte <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Espaço</kbd>. Aparece uma janelinha com a tradução e os botões <b>Copiar</b> e <b>Substituir</b>. A tecla pode ser trocada nas Configurações.</p>
     </section>
 
     <section id="comandos">
-      <h2>13. Todos os comandos</h2>
+      <h2><span>13</span>Todos os comandos</h2>
+      <p>Use estes comandos no chat do jogo. Substitua o texto entre &lt; &gt; pela sua mensagem. O argumento entre [ ] é opcional.</p>
       <table>
         <tr><th>Comando</th><th>O que faz</th></tr>
         <tr><td><kbd>/herald</kbd></td><td>abre ou fecha a janela do addon</td></tr>
@@ -255,7 +211,7 @@
     </section>
 
     <section id="atualizar">
-      <h2>14. Atualizações</h2>
+      <h2><span>14</span>Atualizações</h2>
       <p>A partir da versão 1.0.7, o Herald procura atualizações ao abrir e a cada 15 minutos. Se a consulta falhar, tenta de novo em 5 minutos. Veja o resultado na aba <b>Log</b>.</p>
       <p>Clique com o botão direito na janela e escolha <b>Verificar atualizações agora</b>. A opção funciona mesmo com os avisos desligados. Em <b>Sobre o Herald</b>, você encontra a versão instalada, a página de download e a wiki.</p>
       <p>Nas versões anteriores do Herald, escolha <b>Sair</b> e abra o app de novo. O X apenas esconde a janela. Se você ainda usa o TranslateForever, <a href="./">baixe o Herald</a> para migrar.</p>
@@ -264,7 +220,7 @@
     </section>
 
     <section id="problemas">
-      <h2>15. Problemas comuns</h2>
+      <h2><span>15</span>Problemas comuns</h2>
       <details><summary>“O programa da área de trabalho não está respondendo”</summary>
         <p>O app Herald está fechado ou travado. Abra pelo atalho da área de trabalho ou do menu Iniciar. Confira também se nada cobre o canto superior esquerdo do jogo.</p></details>
       <details><summary>Nada é traduzido depois de instalar ou atualizar</summary>
@@ -280,11 +236,11 @@
       <details><summary>A janela do app sumiu</summary>
         <p>Clique no ícone do Herald perto do relógio, no botão do minimapa ou digite <kbd>/herald app</kbd>. Se você usa dois monitores, a janela volta sozinha para a tela visível.</p></details>
       <details><summary>O Windows bloqueou o instalador</summary>
-        <p>Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O código SHA256 de cada arquivo está na página da versão, se você quiser conferir.</p></details>
+        <p>Confirme que baixou o arquivo da <a href="./">página do Herald</a> e siga as instruções em “Como conferir o instalador?”. Se o SHA256 for diferente do publicado, descarte o arquivo.</p></details>
     </section>
 
     <section id="arquivos">
-      <h2>16. Arquivos e desinstalação</h2>
+      <h2><span>16</span>Arquivos e desinstalação</h2>
       <table>
         <tr><th>O quê</th><th>Onde</th></tr>
         <tr><td>App</td><td><code class="path">%LOCALAPPDATA%\Programs\Herald</code></td></tr>
@@ -296,12 +252,9 @@
       <p>As pastas continuam com o nome <i>TranslateForever</i>, o projeto original, para quem vem dele não perder as configurações.</p>
       <p><b>Desinstalar:</b> Configurações do Windows › Aplicativos › <b>Herald</b> › Desinstalar. O desinstalador pergunta se também deve apagar as configurações. O addon é removido à mão, apagando a pasta acima.</p>
     </section>
-  </article>
+</article>
 </div>
-
-<footer>
-  Herald é uma versão em português do <a href="https://github.com/aktalaybilisim/TranslateForever">TranslateForever</a> (PlusWorks Studio, licença MIT).
-  Não é afiliado à Blizzard Entertainment. · <a href="./">Página de download</a>
-</footer>
-</body>
-</html>
+</main>
+<footer><div class="wrap"><a href="#topo">Voltar ao topo ↑</a>
+<p>Herald é uma versão em português do <a href="https://github.com/aktalaybilisim/TranslateForever">TranslateForever</a> (PlusWorks Studio, licença MIT). Projeto independente, sem afiliação com a Blizzard Entertainment.</p></div></footer>
+</body></html>
