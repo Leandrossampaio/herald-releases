@@ -86,21 +86,22 @@
     <section id="ler">
       <h2><span>03</span>Ler o chat traduzido</h2>
       <ul>
-        <li><b>Sussurro, grupo e raide</b> são traduzidos sozinhos para o seu idioma. A tradução aparece logo abaixo da mensagem original.</li>
+        <li><b>Sussurro, grupo e raide</b> são traduzidos para o seu idioma quando o botão <b>Traduzir</b> está ligado. A tradução aparece logo abaixo da mensagem original.</li>
         <li><b>Outros canais</b> (Dizer, Geral, Guilda...): clique na marca ao lado da mensagem para traduzir só ela.</li>
         <li>Mensagens que já estão no seu idioma não são traduzidas de novo.</li>
         <li>Gírias comuns (<i>gotcha</i>, <i>ty</i>, <i>brb</i>, <i>idk</i>...) são traduzidas pelo sentido. Os termos do WoW (tank, DPS, pull...) continuam como estão.</li>
       </ul>
+      <div class="tip">Ao desligar o botão, o Herald cancela as traduções automáticas de chat pendentes. Você ainda pode clicar na marca de idioma ou usar <kbd>Shift</kbd>+<kbd>Enter</kbd>. As missões continuam com a configuração própria.</div>
       <div class="tip">Durante o combate, a tradução automática espera alguns segundos. Se não der para mostrar no chat, ela aparece na janela do app.</div>
     </section>
 
     <section id="escrever">
       <h2><span>04</span>Escrever em outro idioma</h2>
-      <p>Escreva em português no chat e aperte <kbd>Enter</kbd>. O Herald traduz para o idioma do jogo e envia.</p>
+      <p>Com o botão <b>Traduzir</b> ligado, escreva em português no chat e aperte <kbd>Enter</kbd>. O Herald traduz para o idioma do jogo e envia.</p>
       <table>
         <tr><th>Quero…</th><th>Faça</th></tr>
         <tr><td>Enviar sem traduzir só esta mensagem</td><td>Comece com <kbd>!</kbd>, por exemplo <code>!lol</code>, ou use <kbd>Shift</kbd>+<kbd>Enter</kbd></td></tr>
-        <tr><td>Desligar a tradução de tudo o que eu escrevo</td><td><kbd>/herald auto</kbd>. Com ela desligada, <kbd>Shift</kbd>+<kbd>Enter</kbd> traduz</td></tr>
+        <tr><td>Desligar a tradução automática do chat</td><td><kbd>/herald auto</kbd>. Com ela desligada, <kbd>Enter</kbd> envia o original e <kbd>Shift</kbd>+<kbd>Enter</kbd> traduz</td></tr>
         <tr><td>Ver a tradução antes de enviar</td><td><kbd>/herald enviar</kbd> desliga o envio automático: a tradução fica na caixa para você conferir</td></tr>
         <tr><td>Mostrar ou esconder a marca <code>[EN]</code> nas mensagens</td><td><kbd>/herald etiqueta</kbd></td></tr>
       </table>
@@ -130,7 +131,8 @@
         <tr><td><b>OpenRouter, Gemini, Groq, Grok</b></td><td>chave (API key) do serviço</td><td>Cole a chave nas Configurações. Ela fica guardada só no seu PC.</td></tr>
         <tr><td><b>Ollama</b> (modelo no seu PC)</td><td>Ollama instalado</td><td>Funciona sem internet, mas depende de um bom computador.</td></tr>
       </table>
-      <div class="tip">O chat do jogo não pode esperar muito. Se a IA demorar mais de cerca de 2 segundos, aquela mensagem é traduzida pelo Google, e a janela do app avisa. O botão <b>Testar</b> das Configurações mostra a velocidade: verde é bom, vermelho quer dizer que o Google vai acabar traduzindo no lugar.</div>
+      <div class="tip">O chat automático espera até 2,2 segundos pela IA. Ao clicar em <b>[PT]</b>, o primeiro pedido pode esperar até 3,6 segundos pela IA. Se ela demorar, o Herald tenta o Google. Um clique sem resposta não bloqueia o próximo. Em combate ou com outra caixa de texto aberta, confira a janela do Herald.</div>
+      <div class="tip">Ao salvar o serviço, o Herald prepara o CLI selecionado. A cada 5 segundos, verifica no computador se o processo continua aberto e tenta reabri-lo se necessário. Essa verificação não envia mensagens à IA. O botão <b>Testar</b> mede a velocidade de uma tradução real.</div>
       <p>No campo <b>Estilo de fala</b> você escolhe se a IA traduz de forma descontraída, simples ou educada.</p>
     </section>
 
@@ -195,7 +197,7 @@
         <tr><td><kbd>/herald adicionar &lt;mensagem&gt;</kbd></td><td>cria uma mensagem pronta</td></tr>
         <tr><td><kbd>/herald missao</kbd></td><td>traduz a missão aberta, ou volta ao original</td></tr>
         <tr><td><kbd>/herald dicionario [palavra]</kbd></td><td>abre o dicionário offline</td></tr>
-        <tr><td><kbd>/herald auto</kbd></td><td>liga ou desliga a tradução do que você escreve</td></tr>
+        <tr><td><kbd>/herald auto</kbd></td><td>liga ou desliga a tradução automática do chat enviado e recebido</td></tr>
         <tr><td><kbd>/herald enviar</kbd></td><td>liga ou desliga o envio automático da tradução</td></tr>
         <tr><td><kbd>/herald etiqueta</kbd></td><td>mostra ou esconde a marca de idioma [EN] / [ES]</td></tr>
         <tr><td><kbd>/herald offline</kbd></td><td>liga ou desliga “sempre traduzir offline”</td></tr>
